@@ -4,9 +4,11 @@ name: Hyprland Configuration CI
 push:
 branches:
 - main
+
 pull_request:
 branches:
 - main
+
 workflow_dispatch:
 
 permissions:
@@ -51,7 +53,6 @@ steps:
     shell: bash
     run: |
       set -e
-
       count=0
 
       while IFS= read -r -d '' file; do
