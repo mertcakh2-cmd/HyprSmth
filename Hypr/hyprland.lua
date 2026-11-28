@@ -1,1 +1,7 @@
-
+require("ScriptS.Env")
+require("ScriptS.Settings")
+require("ScriptS.Decoration")
+require("ScriptS.Animations")
+require("ScriptS.windowrules")
+require("ScriptS.KeyBinds")
+require("Lua.StartUp")
