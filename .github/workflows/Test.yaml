@@ -24,6 +24,7 @@ steps:
       sudo apt-get install -y lua5.4
 
   - name: Check Required Files
+    shell: bash
     run: |
       files=(
         Hypr/hyprland.lua
@@ -37,31 +38,41 @@ steps:
       )
 
       for file in "${files[@]}"; do
-        if [ ! -f "$file" ]; then
-          echo "FAILED: Missing $file"
+        if [[ ! -f "$file" ]]; then
+          echo "::error::Missing file: $file"
           exit 1
         fi
-        echo "FOUND: $file"
+        echo "PASS: $file"
       done
 
-  - name: Check Lua Syntax
+  - name: Validate Lua Syntax
+    shell: bash
     run: |
-      find Hypr -name "*.lua" -print0 | while IFS= read -r -d '' file; do
-        echo "Testing $file"
-        luac5.4 -p "$file"
+      while IFS= read -r -d '' file; do
+        echo "Checking $file"
+        luac5.4 -p "$file" || exit 1
+      done < <(find Hypr -name "*.lua" -print0)
+
+  - name: Check Module Imports
+    shell: bash
+    run: |
+      modules=(
+        'ScriptS.Env'
+        'ScriptS.Settings'
+        'ScriptS.Decoration'
+        'ScriptS.Animations'
+        'ScriptS.windowrules'
+        'ScriptS.KeyBinds'
+        'Lua.StartUp'
+      )
+
+      for module in "${modules[@]}"; do
+        if ! grep -Fq "require(\"$module\")" Hypr/hyprland.lua; then
+          echo "::error::Missing module: $module"
+          exit 1
+        fi
+        echo "PASS: $module"
       done
 
-  - name: Check Main Configuration
-    run: |
-      grep -q 'require("ScriptS.Env")' Hypr/hyprland.lua
-      grep -q 'require("ScriptS.Settings")' Hypr/hyprland.lua
-      grep -q 'require("ScriptS.Decoration")' Hypr/hyprland.lua
-      grep -q 'require("ScriptS.Animations")' Hypr/hyprland.lua
-      grep -q 'require("ScriptS.windowrules")' Hypr/hyprland.lua
-      grep -q 'require("ScriptS.KeyBinds")' Hypr/hyprland.lua
-      grep -q 'require("Lua.StartUp")' Hypr/hyprland.lua
-
-      echo "All configuration modules are connected."
-
-  - name: Test Completed
-    run: echo "Hyprland configuration passed all CI checks!"
+  - name: Configuration Test Summary
+    run: echo "All configuration checks passed!"
