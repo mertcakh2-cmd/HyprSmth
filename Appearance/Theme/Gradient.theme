@@ -1,1 +1,20 @@
+return {
+    name = "HyprSmth Gradient",
+    author = "HyprSmth",
 
+    background = "10101c",
+    foreground = "f4f0ff",
+
+    accent = "a855f7",
+    accent_secondary = "3b82f6",
+
+    active_border = "a855f7",
+    inactive_border = "292943",
+
+    red = "fb7185",
+    green = "34d399",
+    yellow = "fbbf24",
+    blue = "3b82f6",
+    purple = "a855f7",
+    cyan = "22d3ee"
+}
