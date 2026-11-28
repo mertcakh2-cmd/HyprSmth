@@ -1,1 +1,20 @@
+return {
+    name = "Catppuccin Mocha",
+    author = "HyprSmth",
 
+    background = "1e1e2e",
+    foreground = "cdd6f4",
+
+    accent = "cba6f7",
+    accent_secondary = "89b4fa",
+
+    active_border = "cba6f7",
+    inactive_border = "45475a",
+
+    red = "f38ba8",
+    green = "a6e3a1",
+    yellow = "f9e2af",
+    blue = "89b4fa",
+    purple = "cba6f7",
+    cyan = "94e2d5"
+}
