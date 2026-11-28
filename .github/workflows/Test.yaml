@@ -1,5 +1,89 @@
-name: Hyprland Config Tests
+name: Hyprland Configuration CI
 
-'on': {push: {branches: [main]}, pull_request: {branches: [main]}, workflow_dispatch: {}}
+'on':
+push:
+branches:
+- main
+pull_request:
+branches:
+- main
+workflow_dispatch:
 
-jobs: {test: {name: Validate Configuration, runs-on: ubuntu-latest, steps: [{name: Checkout, uses: actions/checkout@v4}, {name: Install Lua, run: 'sudo apt-get update && sudo apt-get install -y lua5.4'}, {name: Check Files, shell: bash, run: 'for f in Hypr/hyprland.lua Hypr/Lua/StartUp.lua Hypr/ScriptS/Animations.lua Hypr/ScriptS/Decoration.lua Hypr/ScriptS/Env.lua Hypr/ScriptS/KeyBinds.lua Hypr/ScriptS/Settings.lua Hypr/ScriptS/windowrules.lua; do test -f "$f" || exit 1; done'}, {name: Lua Syntax Check, shell: bash, run: 'find Hypr -name "*.lua" -exec luac5.4 -p {} ;'}, {name: Success, run: 'echo "All Lua syntax and file checks passed!"'}]}}
+permissions:
+contents: read
+
+jobs:
+test:
+name: Configuration Validation
+runs-on: ubuntu-latest
+
+steps:
+  - name: Checkout Repository
+    uses: actions/checkout@v4
+
+  - name: Install Lua
+    run: |
+      sudo apt-get update
+      sudo apt-get install -y lua5.4
+
+  - name: Verify Directory Structure
+    shell: bash
+    run: |
+      set -e
+
+      files=(
+        Hypr/hyprland.lua
+        Hypr/Lua/StartUp.lua
+        Hypr/ScriptS/Animations.lua
+        Hypr/ScriptS/Decoration.lua
+        Hypr/ScriptS/Env.lua
+        Hypr/ScriptS/KeyBinds.lua
+        Hypr/ScriptS/Settings.lua
+        Hypr/ScriptS/windowrules.lua
+      )
+
+      for file in "${files[@]}"; do
+        test -f "$file"
+        echo "PASS: $file"
+      done
+
+  - name: Validate Lua Syntax
+    shell: bash
+    run: |
+      set -e
+
+      count=0
+
+      while IFS= read -r -d '' file; do
+        echo "Testing: $file"
+        luac5.4 -p "$file"
+        count=$((count + 1))
+      done < <(find Hypr -type f -name '*.lua' -print0)
+
+      if [ "$count" -eq 0 ]; then
+        echo "ERROR: No Lua files found"
+        exit 1
+      fi
+
+      echo "Successfully checked $count Lua files."
+
+  - name: Verify Main Configuration
+    shell: bash
+    run: |
+      set -e
+
+      grep -Fq 'require("ScriptS.Env")' Hypr/hyprland.lua
+      grep -Fq 'require("ScriptS.Settings")' Hypr/hyprland.lua
+      grep -Fq 'require("ScriptS.Decoration")' Hypr/hyprland.lua
+      grep -Fq 'require("ScriptS.Animations")' Hypr/hyprland.lua
+      grep -Fq 'require("ScriptS.windowrules")' Hypr/hyprland.lua
+      grep -Fq 'require("ScriptS.KeyBinds")' Hypr/hyprland.lua
+      grep -Fq 'require("Lua.StartUp")' Hypr/hyprland.lua
+
+      echo "All modules are connected."
+
+  - name: Final Report
+    run: |
+      echo "================================"
+      echo " HYPRLAND CONFIGURATION PASSED"
+      echo "================================"
