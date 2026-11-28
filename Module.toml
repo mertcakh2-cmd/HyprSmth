@@ -1,1 +1,77 @@
 
+[project]
+name = "HyprSmth"
+id = "hyprsmth"
+version = "1.0.0"
+description = "A modular Lua-based Hyprland desktop configuration."
+author = "mertcakh2-cmd"
+license = "HyprSmth License v1.0"
+type = "desktop-configuration"
+status = "development"
+
+[repository]
+provider = "github"
+owner = "mertcakh2-cmd"
+name = "HyprSmth"
+url = "https://github.com/mertcakh2-cmd/HyprSmth"
+branch = "main"
+
+[runtime]
+language = "lua"
+minimum_version = "5.4"
+platform = "linux"
+desktop = "hyprland"
+
+[entrypoints]
+main = "Hypr/hyprland.lua"
+
+[directories]
+configuration = "Hypr"
+appearance = "Appearance"
+scripts = "Scripts"
+documentation = "docs"
+assets = "Assets"
+
+[modules]
+appearance = "Appearance/HyprDef/module.toml"
+
+[configuration]
+default_theme = "Gradient"
+theme_directory = "Appearance/Theme"
+color_module = "Appearance/HyprDef/Color.lua"
+cursor_module = "Appearance/HyprDef/Cursor.lua"
+transparency_module = "Appearance/HyprDef/Transparency.lua"
+
+[themes]
+available = [
+"Catppuccin",
+"Gradient",
+"Nord",
+"TokyoNight"
+]
+
+[features]
+modular_configuration = true
+theme_customization = true
+cursor_customization = true
+transparency_control = true
+animation_configuration = true
+window_rules = true
+keyboard_shortcuts = true
+startup_management = true
+
+[development]
+syntax_validation = true
+github_actions = true
+contributions = true
+
+[metadata]
+category = "Linux Desktop Customization"
+tags = [
+"hyprland",
+"lua",
+"linux",
+"desktop",
+"customization",
+"themes"
+]
