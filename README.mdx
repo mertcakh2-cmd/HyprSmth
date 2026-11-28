@@ -1,84 +1,63 @@
-<div align="center"><img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:6D28D9,50:2563EB,100:06B6D4&height=250&section=header&text=HyprSmth&fontSize=85&fontColor=ffffff&fontAlignY=40&desc=REIMAGINE%20YOUR%20HYPRLAND%20DESKTOP&descSize=16&descAlignY=62&animation=fadeIn" /><br/><a href="https://github.com/mertcakh2-cmd/HyprSmth">
-<img src="https://img.shields.io/github/stars/mertcakh2-cmd/HyprSmth?style=for-the-badge&color=8B5CF6&labelColor=111827&logo=github"/>
-</a>
-<a href="https://github.com/mertcakh2-cmd/HyprSmth">
-<img src="https://img.shields.io/github/forks/mertcakh2-cmd/HyprSmth?style=for-the-badge&color=3B82F6&labelColor=111827&logo=github"/>
-</a>
-<a href="https://github.com/mertcakh2-cmd/HyprSmth">
-<img src="https://img.shields.io/github/last-commit/mertcakh2-cmd/HyprSmth?style=for-the-badge&color=06B6D4&labelColor=111827&logo=git"/>
-</a><br/><br/>
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:4C1D95,50:2563EB,100:0891B2&height=230&section=header&text=HyprSmth&fontSize=85&fontColor=FFFFFF&fontAlignY=40&desc=YOUR%20DESKTOP.%20YOUR%20RULES.&descSize=18&descAlignY=62&animation=fadeIn" width="100%" alt="HyprSmth banner" />  <br />  <img src="https://img.shields.io/badge/PROJECT-HYPRSMTH-8B5CF6?style=for-the-badge&labelColor=111827" alt="Project" />
+  <img src="https://img.shields.io/badge/CONFIGURATION-LUA-2563EB?style=for-the-badge&labelColor=111827&logo=lua&logoColor=white" alt="Lua" />
+  <img src="https://img.shields.io/badge/PLATFORM-LINUX-0891B2?style=for-the-badge&labelColor=111827&logo=linux&logoColor=white" alt="Linux" /><br /><br />
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=18&duration=2800&pause=900&color=9B8CFF&center=true&vCenter=true&width=600&lines=Customize+your+desktop.;Control+every+detail.;Make+Hyprland+yours." /><br/>" OVERVIEW " (#-overview) · " FEATURES " (#-features) · " INSTALLATION " (#-installation) · " STRUCTURE " (#-project-structure)
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=17&duration=3000&pause=1000&color=A78BFA&center=true&vCenter=true&width=600&lines=Customize+your+Hyprland+desktop.;Organize+every+configuration.;Build+your+own+experience." alt="Animated typing text" /><br /><br />
+
+<a href="#features">FEATURES</a> •
+<a href="#installation">INSTALLATION</a> •
+<a href="#structure">STRUCTURE</a> •
+<a href="#license">LICENSE</a>
 
 </div>---
 
-<div align="center"><img src="https://img.shields.io/badge/01-OVERVIEW-8B5CF6?style=flat-square"/>
+◈ Introduction
 
-</div>✦ A different kind of desktop configuration.
+HyprSmth is a modular configuration project for Hyprland, built around Lua.
 
-HyprSmth is a modular Lua-based configuration project for Hyprland.
+The project organizes desktop configuration into separate modules, making customization easier to manage and expand.
 
-Designed around customization, organization, and a clean desktop experience, it separates configuration components into individual modules.
+The philosophy
 
-No giant configuration file. No unnecessary mess.
-
-Just your desktop, configured your way.
+- Keep configurations organized.
+- Make customization straightforward.
+- Separate individual components.
+- Build a desktop environment that feels personal.
 
 ---
 
-<div align="center"><img src="https://img.shields.io/badge/02-FEATURES-3B82F6?style=flat-square"/>
+✦ Features
 
-</div><table>
-<tr>
-<td width="50%">◈ Animations
+Component| Description
+Animations| Configure animation behavior and transitions.
+Decorations| Customize borders, blur, shadows and rounding.
+Environment| Organize environment variables.
+Keybindings| Manage keyboard shortcuts.
+Window Rules| Configure application window behavior.
+Startup| Manage applications launched at startup.
 
-Smooth transitions and customizable animation behavior.
+---
 
-</td>
-<td width="50%">◈ Decorations
+⚡ Technology
 
-Customize blur, shadows, borders, and rounding.
-
-</td>
-</tr>
-<tr>
-<td width="50%">◈ Keybindings
-
-Organized shortcuts and keyboard controls.
-
-</td>
-<td width="50%">◈ Window Rules
-
-Configure application-specific window behavior.
-
-</td>
-</tr>
-<tr>
-<td width="50%">◈ Environment
-
-Centralized environment variables.
-
-</td>
-<td width="50%">◈ Startup
-
-Manage applications launched with your session.
-
-</td>
-</tr>
-</table>---
-
-<div align="center"><img src="https://img.shields.io/badge/03-TECHNOLOGY-06B6D4?style=flat-square"/>
-
-<img src="https://skillicons.dev/icons?i=lua,linux,github&theme=dark" /><br/>"LUA"   "HYPRLAND"   "LINUX"
-
+<div align="center">
+  <img src="https://skillicons.dev/icons?i=lua,linux,github&theme=dark" alt="Technologies" />
+  <br /><br />
+  <img src="https://img.shields.io/badge/LUA-2C2D72?style=flat-square&logo=lua&logoColor=white" alt="Lua" />
+  <img src="https://img.shields.io/badge/HYPRLAND-58A6FF?style=flat-square&logo=linux&logoColor=white" alt="Hyprland" />
+  <img src="https://img.shields.io/badge/GITHUB-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
 </div>---
 
-<div align="center"><img src="https://img.shields.io/badge/04-PROJECT%20STRUCTURE-8B5CF6?style=flat-square"/>
+⌘ Project Structure
 
-</div>HyprSmth/
+HyprSmth/
+│
+├── .github/
+│   └── workflows/
+│       └── Test.yaml
 │
 ├── Hypr/
-│   │
 │   ├── hyprland.lua
 │   │
 │   ├── Lua/
@@ -92,23 +71,19 @@ Manage applications launched with your session.
 │       ├── Settings.lua
 │       └── windowrules.lua
 │
-├── .github/
-│   └── workflows/
-│
 ├── CODE_OF_CONDUCT.md
-├── CONTRIBUTING.md
-├── LICENSE
+├── HYPRSMTH-LICENSE
 └── README.mdx
 
 ---
 
-<div align="center"><img src="https://img.shields.io/badge/05-INSTALLATION-3B82F6?style=flat-square"/>
+🚀 Installation
 
-</div>1. Clone the repository
+1. Clone the repository
 
 git clone https://github.com/mertcakh2-cmd/HyprSmth.git
 
-2. Enter the directory
+2. Enter the project directory
 
 cd HyprSmth
 
@@ -118,29 +93,52 @@ cd Hypr
 
 4. Customize
 
-Edit the Lua modules to match your desktop preferences.
+Open the Lua files and modify the configuration according to your preferences.
 
-«Requirements: Hyprland and a compatible Lua configuration environment. Check compatibility with your installed Hyprland version before loading the configuration.»
-
----
-
-<div align="center"><img src="https://img.shields.io/badge/06-MODULES-06B6D4?style=flat-square"/>
-
-</div>File| Description
-"hyprland.lua"| Main configuration entry point
-"Animations.lua"| Animation configuration
-"Decoration.lua"| Visual appearance
-"Env.lua"| Environment variables
-"KeyBinds.lua"| Keyboard shortcuts
-"Settings.lua"| General settings
-"windowrules.lua"| Window rules
-"StartUp.lua"| Startup applications
+«Note: Check compatibility with your installed Hyprland version and Lua configuration environment before using these files.»
 
 ---
 
-<div align="center"><img src="https://img.shields.io/badge/07-CONTRIBUTING-8B5CF6?style=flat-square"/>
+🧩 Configuration Modules
 
-</div>Contributions are welcome!
+<details>
+  <summary><strong>Animations.lua</strong></summary>
+  Controls animation configuration and transitions.
+</details><details>
+  <summary><strong>Decoration.lua</strong></summary>
+  Controls desktop appearance, including blur, shadows and borders.
+</details><details>
+  <summary><strong>Env.lua</strong></summary>
+  Contains environment variables.
+</details><details>
+  <summary><strong>KeyBinds.lua</strong></summary>
+  Contains keyboard shortcuts.
+</details><details>
+  <summary><strong>Settings.lua</strong></summary>
+  Contains general configuration settings.
+</details><details>
+  <summary><strong>windowrules.lua</strong></summary>
+  Defines window behavior.
+</details><details>
+  <summary><strong>StartUp.lua</strong></summary>
+  Handles startup applications.
+</details>---
+
+🛠 Development
+
+HyprSmth includes a GitHub Actions workflow for project validation.
+
+The workflow can check:
+
+- Required project files.
+- Lua syntax.
+- Configuration module imports.
+
+Contributions and improvements are welcome.
+
+---
+
+🤝 Contributing
 
 1. Fork the repository.
 2. Create a new branch.
@@ -148,20 +146,19 @@ Edit the Lua modules to match your desktop preferences.
 4. Test your configuration.
 5. Submit a pull request.
 
-Please read "CONTRIBUTING.md" before submitting changes.
+---
+
+📜 License
+
+This project uses the HyprSmth License v1.0.
+
+See ""HYPRSMTH-LICENSE"" (HYPRSMTH-LICENSE) for the full license terms.
 
 ---
 
-<div align="center"><img src="https://img.shields.io/badge/08-LICENSE-3B82F6?style=flat-square"/>
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0891B2,50:2563EB,100:4C1D95&height=150&section=footer&animation=fadeIn" width="100%" alt="Footer banner" />  <h2>HYPRSMTH</h2>  <p><strong>MAKE YOUR DESKTOP YOURS.</strong></p>  <img src="https://img.shields.io/badge/BUILT%20FOR-HYPRLAND-8B5CF6?style=for-the-badge" alt="Built for Hyprland" /><br /><br />
 
-See the "LICENSE" file for licensing information.
+<sub>Customize • Configure • Create</sub>
 
-<br/><br/>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:06B6D4,50:2563EB,100:6D28D9&height=170&section=footer&animation=fadeIn"/>HYPRSMTH
-
-MAKE YOUR DESKTOP. MAKE IT YOURS.
-
-<sub>Built with Lua · Designed for Hyprland</sub>
-
-<br/><img src="https://img.shields.io/badge/POWERED%20BY-HYPRLAND-8B5CF6?style=for-the-badge&logo=linux&logoColor=white"/></div>
+</div>
