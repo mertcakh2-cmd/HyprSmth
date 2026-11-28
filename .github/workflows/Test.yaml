@@ -1,1 +1,67 @@
+name: Hyprland Config Tests
 
+on:
+push:
+branches:
+- main
+pull_request:
+branches:
+- main
+workflow_dispatch:
+
+jobs:
+test:
+name: Validate Hyprland Configuration
+runs-on: ubuntu-latest
+
+steps:
+  - name: Checkout Repository
+    uses: actions/checkout@v4
+
+  - name: Install Lua
+    run: |
+      sudo apt-get update
+      sudo apt-get install -y lua5.4
+
+  - name: Check Required Files
+    run: |
+      files=(
+        Hypr/hyprland.lua
+        Hypr/Lua/StartUp.lua
+        Hypr/ScriptS/Animations.lua
+        Hypr/ScriptS/Decoration.lua
+        Hypr/ScriptS/Env.lua
+        Hypr/ScriptS/KeyBinds.lua
+        Hypr/ScriptS/Settings.lua
+        Hypr/ScriptS/windowrules.lua
+      )
+
+      for file in "${files[@]}"; do
+        if [ ! -f "$file" ]; then
+          echo "FAILED: Missing $file"
+          exit 1
+        fi
+        echo "FOUND: $file"
+      done
+
+  - name: Check Lua Syntax
+    run: |
+      find Hypr -name "*.lua" -print0 | while IFS= read -r -d '' file; do
+        echo "Testing $file"
+        luac5.4 -p "$file"
+      done
+
+  - name: Check Main Configuration
+    run: |
+      grep -q 'require("ScriptS.Env")' Hypr/hyprland.lua
+      grep -q 'require("ScriptS.Settings")' Hypr/hyprland.lua
+      grep -q 'require("ScriptS.Decoration")' Hypr/hyprland.lua
+      grep -q 'require("ScriptS.Animations")' Hypr/hyprland.lua
+      grep -q 'require("ScriptS.windowrules")' Hypr/hyprland.lua
+      grep -q 'require("ScriptS.KeyBinds")' Hypr/hyprland.lua
+      grep -q 'require("Lua.StartUp")' Hypr/hyprland.lua
+
+      echo "All configuration modules are connected."
+
+  - name: Test Completed
+    run: echo "Hyprland configuration passed all CI checks!"
