@@ -1,0 +1,53 @@
+name: Debian & Ubuntu Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      matrix:
+        os:
+          - ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lua5.4 tar
+
+      - name: Validate Lua
+        run: |
+          set -e
+          find Hypr -type f -name "*.lua" -print0 |
+          while IFS= read -r -d '' file; do
+            echo "Checking $file"
+            luac5.4 -p "$file"
+          done
+
+      - name: Package HyprSmth
+        run: |
+          mkdir -p dist
+          tar --exclude=".git" \
+              --exclude="dist" \
+              -czf dist/HyprSmth-Debian-Ubuntu.tar.gz \
+              Hypr Appearance
+
+      - name: Upload Build
+        uses: actions/upload-artifact@v4
+        with:
+          name: HyprSmth-Debian-Ubuntu
+          path: dist/*.tar.gz
