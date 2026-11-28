@@ -1,0 +1,55 @@
+name: Arch Linux Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Arch Linux Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Docker
+        run: |
+          docker --version
+
+      - name: Install Arch Dependencies and Validate
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/workspace" \
+            -w /workspace \
+            archlinux:latest \
+            bash -c '
+              pacman -Syu --noconfirm
+              pacman -S --noconfirm lua tar
+              set -e
+              find Hypr -type f -name "*.lua" -print0 |
+              while IFS= read -r -d "" file; do
+                echo "Checking $file"
+                luac -p "$file"
+              done
+            '
+
+      - name: Package HyprSmth
+        run: |
+          mkdir -p dist
+          tar --exclude=".git" \
+              --exclude="dist" \
+              -czf dist/HyprSmth-Arch.tar.gz \
+              Hypr Appearance
+
+      - name: Upload Build
+        uses: actions/upload-artifact@v4
+        with:
+          name: HyprSmth-Arch
+          path: dist/*.tar.gz
