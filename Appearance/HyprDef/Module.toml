@@ -1,0 +1,55 @@
+[ module ]
+name = "HyprSmth Appearance"
+id = "hyprsmth.appearance"
+version = "1.0.0"
+description = "Appearance and visual customization module for HyprSmth."
+author = "mertcakh2-cmd"
+license = "HyprSmth License v1.0"
+type = "lua"
+enabled = true
+
+[ runtime ]
+language = "lua"
+entrypoint = "Color.lua"
+minimum_lua_version = "5.4"
+
+[ directories ]
+themes = "../Theme"
+definitions = "."
+
+[ files ]
+colors = "Color.lua"
+cursor = "Cursor.lua"
+transparency = "Transparency.lua"
+
+[ features ]
+color_management = true
+cursor_customization = true
+transparency = true
+blur_configuration = true
+shadow_configuration = true
+theme_support = true
+
+[ defaults ]
+theme = "Gradient"
+cursor_theme = "Bibata-Modern-Classic"
+cursor_size = 24
+transparency_enabled = true
+blur_enabled = true
+shadows_enabled = true
+
+[ theme_files ]
+catppuccin = "../Theme/Catppuccin.theme"
+gradient = "../Theme/Gradient.theme"
+nord = "../Theme/Nord.theme"
+tokyonight = "../Theme/TokyoNight.theme"
+
+[ compatibility ]
+hyprland = true
+hyprland_lua = true
+
+[ metadata ]
+category = "Appearance"
+tags = ["hyprland", "lua", "themes", "appearance", "customization"]
+homepage = "https://github.com/mertcakh2-cmd/HyprSmth"
+repository = "https://github.com/mertcakh2-cmd/HyprSmth"
