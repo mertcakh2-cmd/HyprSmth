@@ -1,1 +1,20 @@
+return {
+    name = "Nord",
+    author = "HyprSmth",
 
+    background = "2e3440",
+    foreground = "eceff4",
+
+    accent = "88c0d0",
+    accent_secondary = "81a1c1",
+
+    active_border = "88c0d0",
+    inactive_border = "4c566a",
+
+    red = "bf616a",
+    green = "a3be8c",
+    yellow = "ebcb8b",
+    blue = "81a1c1",
+    purple = "b48ead",
+    cyan = "8fbcbb"
+}
