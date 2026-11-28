@@ -1,0 +1,50 @@
+name: Alpine Linux Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Alpine Linux Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Validate on Alpine
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/workspace" \
+            -w /workspace \
+            alpine:latest \
+            sh -c '
+              apk add --no-cache lua5.4 tar
+              set -e
+              find Hypr -type f -name "*.lua" -print |
+              while IFS= read -r file; do
+                echo "Checking $file"
+                luac5.4 -p "$file"
+              done
+            '
+
+      - name: Package HyprSmth
+        run: |
+          mkdir -p dist
+          tar --exclude=".git" \
+              --exclude="dist" \
+              -czf dist/HyprSmth-Alpine.tar.gz \
+              Hypr Appearance
+
+      - name: Upload Build
+        uses: actions/upload-artifact@v4
+        with:
+          name: HyprSmth-Alpine
+          path: dist/*.tar.gz
